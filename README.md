@@ -2,6 +2,8 @@
 
 Regression QA for voice agents that speak Indian languages. You describe scripted callers in Hindi, Tamil and nine other languages. Every run then calls your agent once per scenario: the caller's lines go out as text or as Sarvam TTS speech, and spoken replies come back through Sarvam STT. Each call is scored for task success (phrase checks per turn plus an LLM judge on the goal), your agent's own ASR word error rate, and turn latency. A new run is diffed against a baseline run, and a gate endpoint fails CI when a scenario regresses.
 
+![voice-agent-qa demo](docs/demo.gif)
+
 ## Features
 
 - **Scenario builder:** a scenario is a caller in one language with a persona, a goal and up to 20 turns. Each turn can require one of several phrases in the reply, ban others (an English fallback, "I didn't understand") and override the latency budget. Scenarios are immutable, so old runs keep the script they were scored against.
